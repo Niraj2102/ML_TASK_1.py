@@ -1,0 +1,47 @@
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Sample dataset (replace this with your data or load from a CSV)
+data = {
+    'square_footage': [1500, 1800, 2400, 3000, 3500],
+    'bedrooms': [3, 4, 3, 5, 4],
+    'bathrooms': [2, 3, 2, 4, 3],
+    'price': [300000, 350000, 450000, 600000, 650000]
+}
+
+df = pd.DataFrame(data)
+
+# Features and target
+X = df[['square_footage', 'bedrooms', 'bathrooms']]
+y = df['price']
+
+# Split into train and test sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Create and train the model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Evaluate the model
+y_pred = model.predict(X_test)
+print("Mean Squared Error:", mean_squared_error(y_test, y_pred))
+print("R^2 Score:", r2_score(y_test, y_pred))
+
+# Take user input for new house details
+print("\nEnter details of the house to predict its price:")
+square_footage = float(input("Square footage: "))
+bedrooms = int(input("Number of bedrooms: "))
+bathrooms = int(input("Number of bathrooms: "))
+
+# Create a DataFrame with user input
+new_data = pd.DataFrame({
+    'square_footage': [square_footage],
+    'bedrooms': [bedrooms],
+    'bathrooms': [bathrooms]
+})
+
+# Make prediction
+predicted_price = model.predict(new_data)[0]
+print(f"\nPredicted price for the house: ₹{predicted_price:.2f}")
